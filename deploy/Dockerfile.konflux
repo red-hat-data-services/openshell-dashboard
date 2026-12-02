@@ -61,9 +61,6 @@ COPY --from=frontend --chown=0:0 --chmod=0555 \
 ENV PORT=8080 \
     STATIC_DIR=/srv/static
 
-USER 0
-RUN update-crypto-policies --set DEFAULT:PQ --no-reload
-
 USER 65532:65532
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/openshell-dashboard"]
