@@ -1,7 +1,7 @@
 # Konflux prefetches npm and Go dependencies and injects their environment
 # into RUN instructions. For local hermetic builds, use deploy/konflux/build-local.sh.
 # Base images are digest-pinned and maintained by Renovate/MintMaker.
-ARG NODE_IMAGE=registry.access.redhat.com/ubi9/nodejs-22:1-1796262207@sha256:b3f1ebd061de5a7fe534dd675dc7a702ae6d14d02698af18365b7298e9e4754a
+ARG NODE_IMAGE=registry.access.redhat.com/ubi9/nodejs-22:1-1796800912@sha256:8cc8af4d497bcd79cffc2bb62f306f9a9556ab0239720c2240b8d1dfbbd8a188
 ARG GO_IMAGE=registry.access.redhat.com/ubi9/go-toolset:1.27.4-1796287627@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92
 ARG RUNTIME_IMAGE=registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:5aa843d15ba1cb9b3107c26261616a6491d5f8b492b16f359bb274a78d96b514
 
