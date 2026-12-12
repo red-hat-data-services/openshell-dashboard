@@ -3,7 +3,7 @@
 # Base images are digest-pinned and maintained by Renovate/MintMaker.
 ARG NODE_IMAGE=registry.access.redhat.com/ubi9/nodejs-22:1-1796800912@sha256:8cc8af4d497bcd79cffc2bb62f306f9a9556ab0239720c2240b8d1dfbbd8a188
 ARG GO_IMAGE=registry.access.redhat.com/ubi9/go-toolset:1.27.4-1796287627@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92
-ARG RUNTIME_IMAGE=registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:796ebd120739af6983ec875b236db0d7cd6ef77a1a45c3bfe587e62a5d65da78
+ARG RUNTIME_IMAGE=registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:997d9371fcf2630a422e1ea906025ef2fa1dda2a7b8b359482ca2af72f6b4005
 
 # --- Frontend build ---
 FROM ${NODE_IMAGE} AS frontend
