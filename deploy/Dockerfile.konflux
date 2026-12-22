@@ -2,7 +2,7 @@
 # into RUN instructions. For local hermetic builds, use deploy/konflux/build-local.sh.
 # Base images are digest-pinned and maintained by Renovate/MintMaker.
 ARG NODE_IMAGE=registry.access.redhat.com/ubi9/nodejs-22:1-1797531711@sha256:91a981b3e06080cd8affe1d1d976e2748b61a221c47849955fbb5723824d7c3c
-ARG GO_IMAGE=registry.access.redhat.com/ubi9/go-toolset:1.27.5-1797545153@sha256:52315e9945ed5fb419d5f6325303373c4141277634a2791082fe4af52b437293
+ARG GO_IMAGE=registry.access.redhat.com/ubi9/go-toolset:1.27.5-1797913595@sha256:e4d929b06a0eb3388e3cd3ffa031f405e3c42426e1b04d3641dae07b89abd195
 ARG RUNTIME_IMAGE=registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:cb64f36e60a5774d1d17f4553ee4661351b6eea5560844927b54b6d604dc32a5
 
 # --- Frontend build ---
