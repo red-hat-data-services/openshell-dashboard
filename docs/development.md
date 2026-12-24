@@ -31,6 +31,7 @@ Open `http://localhost:4180`, not the port 3000 the dev server prints. The comma
 - **Stop.** Ctrl-C, then `make dev-down`. `make dev-reset` also deletes the gateway's data; run it before you delete the checkout.
 - **Logs.** `make dev-logs` follows the gateway and Keycloak.
 - **Docker.** The gateway runs on the daemon `docker` talks to (`docker context ls`). Tested on colima on macOS only; there, keep the checkout under your home directory.
+- **The Docker driver.** From OpenShell 0.1.13 the gateway image ships no compute driver, so `make gateway` and `make compat` build the pinned image with the 0.1.12 image's Docker driver added ([Compatibility](compatibility.md#how-it-is-tested)).
 - **No gateway at all.** `make dev-mock` serves the UI from fixtures, with no BFF or gateway running; `make dev-mock-empty` is a gateway nobody has used yet. See [The mock API](mock-api.md).
 - **A gateway of your own.** For `make dev`, skip `make gateway` and export its address and certificates first ([Connecting to a gateway outside the chart](configuration.md#connecting-to-a-gateway-outside-the-chart)).
 
@@ -46,6 +47,7 @@ Open `http://localhost:4180`, not the port 3000 the dev server prints. The comma
 | `make typecheck`, `make format` | `tsc --noEmit`; Prettier, writing the files |
 | `make build` | The container image, with `docker build` |
 | `make compat` | [The compat suite](#the-compat-suite) |
+| `make starters` | [The agent starter check](agent-starters.md#how-a-starter-is-checked), against the gateway `make gateway` started |
 | `make helm-lint`, `helm-test`, `helm-docs` | [The Helm chart](#the-helm-chart) |
 
 ## Tests
@@ -66,6 +68,10 @@ OPENSHELL_VERSION=0.1.2 make compat    # against another gateway release, by its
 `make compat` starts a gateway of its own, on port 8080, builds the BFF, runs the suite and removes the gateway and its data.
 
 A unit test with a stand-in for the SDK cannot see a gateway that reads a request differently, so the suite runs against the pinned gateway on every pull request ([How it is tested](compatibility.md#how-it-is-tested)).
+
+## The agent starter check
+
+`make starters` runs each agent starter end to end against the gateway `make gateway` started: its profile, provider and template, a sandbox, and one prompt against a stand-in model. Run it when you change a starter ([Agent starters](agent-starters.md#how-a-starter-is-checked)).
 
 ## Building the image
 
