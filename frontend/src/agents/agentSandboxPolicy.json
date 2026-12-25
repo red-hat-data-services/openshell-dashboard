@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "filesystem": {
+    "includeWorkdir": true,
+    "readOnly": [
+      "/bin",
+      "/usr",
+      "/lib",
+      "/proc",
+      "/dev/urandom",
+      "/app",
+      "/etc",
+      "/var/log"
+    ],
+    "readWrite": ["/sandbox", "/tmp", "/dev/null"]
+  },
+  "landlock": { "compatibility": "best_effort" },
+  "process": { "runAsUser": "sandbox", "runAsGroup": "sandbox" },
+  "networkPolicies": {}
+}
